@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цели</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="goal.html">Цель</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="goals">
+        <div class="container">
+            <h2 class="goal_title">Мои цели</h2>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите цель...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите цель...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите цель...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите цель...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите цель...">
+            </div>
+
+            <button class="save-btn" onclick="saveGoals()">Сохранить цели</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        // Загружаем сохранённые цели
+        document.addEventListener("DOMContentLoaded", () => {
+            let savedGoals = JSON.parse(localStorage.getItem("goals")) || [];
+            let goalItems = document.querySelectorAll(".goal_item");
+
+            goalItems.forEach((item, i) => {
+                if (savedGoals[i]) {
+                    item.querySelector(".goal_text").value = savedGoals[i].text;
+                    item.querySelector(".goal_checkbox").checked = savedGoals[i].done;
+                }
+            });
+        });
+
+        // Сохраняем цели
+        function saveGoals() {
+            let goalItems = document.querySelectorAll(".goal_item");
+            let goals = [];
+
+            goalItems.forEach(item => {
+                goals.push({
+                    text: item.querySelector(".goal_text").value,
+                    done: item.querySelector(".goal_checkbox").checked
+                });
+            });
+
+            localStorage.setItem("goals", JSON.stringify(goals));
+            alert("Цели сохранены ✅");
+        }
+    </script>
+</body>
+</html>

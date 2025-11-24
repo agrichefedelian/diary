@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опыт</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="experience.html">Опыт</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="experience-section">
+        <div class="container">
+            <h1 class="section-title">Истории опыта</h1>
+
+            <div class="experience-container">
+                <!-- Блоки опыта будут добавляться через JS -->
+            </div>
+
+            <button id="add-experience" class="add-quote-btn">+</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        const experienceContainer = document.querySelector('.experience-container');
+        const addExperienceBtn = document.getElementById('add-experience');
+
+        // Создание блока опыта
+        function createExperienceBlock(text = '') {
+            const newBlock = document.createElement('div');
+            newBlock.className = 'quote-block';
+            newBlock.innerHTML = `
+                <textarea class="quote-text" placeholder="Опишите свой опыт...">${text}</textarea>
+                <button class="save-btn">Сохранить</button>
+            `;
+
+            // Сохраняем блок
+            newBlock.querySelector('.save-btn').addEventListener('click', () => {
+                saveExperience();
+                alert('Опыт сохранён!');
+            });
+
+            experienceContainer.appendChild(newBlock);
+
+            // Кастомный уголок для растягивания
+            const textarea = newBlock.querySelector('.quote-text');
+            const corner = document.createElement('div');
+            corner.style.width = '15px';
+            corner.style.height = '15px';
+            corner.style.position = 'absolute';
+            corner.style.right = '10px';
+            corner.style.bottom = '10px';
+            corner.style.cursor = 'se-resize';
+            newBlock.appendChild(corner);
+
+            let isResizing = false;
+            corner.addEventListener('mousedown', e => {
+                isResizing = true;
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', e => {
+                if (!isResizing) return;
+                const rect = textarea.getBoundingClientRect();
+                const newHeight = e.clientY - rect.top;
+                if (newHeight > 40) textarea.style.height = newHeight + 'px';
+            });
+
+            document.addEventListener('mouseup', () => { isResizing = false; });
+        }
+
+        // Сохранение всех блоков опыта
+        function saveExperience() {
+            const allExperiences = [];
+            document.querySelectorAll('.quote-block').forEach(block => {
+                const text = block.querySelector('.quote-text').value;
+                allExperiences.push({ text });
+            });
+            localStorage.setItem('experience', JSON.stringify(allExperiences));
+        }
+
+        // Загрузка опыта из localStorage
+        function loadExperience() {
+            const saved = JSON.parse(localStorage.getItem('experience')) || [];
+
+            if (saved.length === 0) {
+                createExperienceBlock('Как я начал свой первый проект: Я начал с маленькой идеи, ежедневно работал по часу. Через год проект вырос в успешный стартап.');
+                createExperienceBlock('Ошибки — это тоже опыт: Первые неудачи были тяжёлыми, но я извлек из них уроки, которые помогли мне стать лучше.');
+                createExperienceBlock('Сила маленьких шагов: Каждый день делал маленькие шаги к цели. Через время они сложились в большие достижения.');
+                createExperienceBlock('Командная работа: Когда я начал доверять команде и делегировать задачи, наш проект стал развиваться быстрее и эффективнее.');
+                createExperienceBlock('Постоянное обучение: Я всегда стараюсь учиться у других и на своих ошибках. Опыт — это бесценный ресурс.');
+            } else {
+                saved.forEach(e => createExperienceBlock(e.text));
+            }
+        }
+
+        addExperienceBtn.addEventListener('click', () => createExperienceBlock());
+        loadExperience();
+    </script>
+</body>
+</html>

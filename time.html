@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Время</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="time.html">Время</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="time-section">
+        <div class="container">
+            <h1 class="section-title">Тайм-менеджмент и планирование</h1>
+            <p class="section-subtitle">Напишите свои задачи на день. Каждый блок — отдельная задача.</p>
+
+            <div class="tasks-container" id="tasks-container">
+                <!-- 10 пустых блоков -->
+            </div>
+
+            <button id="save-tasks-btn">Сохранить</button>
+            <p id="save-tasks-message"></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        const tasksContainer = document.getElementById('tasks-container');
+        const saveTasksBtn = document.getElementById('save-tasks-btn');
+        const saveTasksMessage = document.getElementById('save-tasks-message');
+
+        // Создаём 10 пустых блоков для задач
+        for(let i=1; i<=10; i++){
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            div.innerHTML = `
+                <textarea id="task-${i}" class="task-text" placeholder="Напишите свою задачу №${i}"></textarea>
+            `;
+            tasksContainer.appendChild(div);
+        }
+
+        // Загружаем данные из localStorage
+        window.addEventListener('load', () => {
+            for(let i=1; i<=10; i++){
+                const saved = localStorage.getItem('task-' + i);
+                if(saved) document.getElementById('task-' + i).value = saved;
+            }
+        });
+
+        // Сохраняем все задачи
+        saveTasksBtn.addEventListener('click', () => {
+            for(let i=1; i<=10; i++){
+                const value = document.getElementById('task-' + i).value.trim();
+                localStorage.setItem('task-' + i, value);
+            }
+            saveTasksMessage.textContent = 'Все задачи сохранены!';
+            saveTasksMessage.style.color = '#084935';
+        });
+    </script>
+</body>
+</html>

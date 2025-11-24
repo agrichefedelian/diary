@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Успех</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="success.html">Успех</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="success-section">
+        <div class="container">
+            <h1 class="section-title">Мой успех</h1>
+            <p class="section-subtitle">Записывайте свои достижения, мысли и цели. Всё в одном месте!</p>
+
+            <div class="success-container">
+                <textarea id="success-text" placeholder="Начните записывать свой успех здесь..."></textarea>
+                <button id="save-success-btn">Сохранить</button>
+                <p id="save-success-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        const successText = document.getElementById('success-text');
+        const saveSuccessBtn = document.getElementById('save-success-btn');
+        const saveSuccessMessage = document.getElementById('save-success-message');
+
+        // Загружаем данные из localStorage
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('success-text');
+            if(saved) successText.value = saved;
+        });
+
+        // Сохраняем данные
+        saveSuccessBtn.addEventListener('click', () => {
+            const content = successText.value.trim();
+            if(content) {
+                localStorage.setItem('success-text', content);
+                saveSuccessMessage.textContent = 'Ваш успех сохранён!';
+                saveSuccessMessage.style.color = '#084935';
+            } else {
+                saveSuccessMessage.textContent = 'Введите что-нибудь перед сохранением.';
+                saveSuccessMessage.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

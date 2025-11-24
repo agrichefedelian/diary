@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаги</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="step.html">Шаг</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="goals">
+        <div class="container">
+            <h2 class="goal_title">Мои шаги</h2>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите шаг...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите шаг...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите шаг...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите шаг...">
+            </div>
+
+            <div class="goal_item">
+                <input type="checkbox" class="goal_checkbox">
+                <input type="text" class="goal_text" placeholder="Введите шаг...">
+            </div>
+
+            <button class="save-btn" onclick="saveSteps()">Сохранить шаги</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        // Загружаем сохранённые шаги
+        document.addEventListener("DOMContentLoaded", () => {
+            let savedSteps = JSON.parse(localStorage.getItem("steps")) || [];
+            let stepItems = document.querySelectorAll(".goal_item");
+
+            stepItems.forEach((item, i) => {
+                if (savedSteps[i]) {
+                    item.querySelector(".goal_text").value = savedSteps[i].text;
+                    item.querySelector(".goal_checkbox").checked = savedSteps[i].done;
+                }
+            });
+        });
+
+        // Сохраняем шаги
+        function saveSteps() {
+            let stepItems = document.querySelectorAll(".goal_item");
+            let steps = [];
+
+            stepItems.forEach(item => {
+                steps.push({
+                    text: item.querySelector(".goal_text").value,
+                    done: item.querySelector(".goal_checkbox").checked
+                });
+            });
+
+            localStorage.setItem("steps", JSON.stringify(steps));
+            alert("Шаги сохранены ✅");
+        }
+    </script>
+</body>
+</html>

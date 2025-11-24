@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Советы UpGround</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="tips.html">Советы</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="tips-section">
+        <div class="container">
+            <h1 class="section-title">Советы UpGround</h1>
+
+            <div class="tips-container">
+                <!-- Советы будут здесь -->
+            </div>
+
+            <button id="add-tip" class="add-quote-btn">+</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        const tipsContainer = document.querySelector('.tips-container');
+        const addTipBtn = document.getElementById('add-tip');
+
+        function createTipBlock(text = '', author = '') {
+            const newBlock = document.createElement('div');
+            newBlock.className = 'quote-block'; // Используем тот же стиль, что и цитаты
+            newBlock.innerHTML = `
+                <textarea class="quote-text" placeholder="Текст совета...">${text}</textarea>
+                <input type="text" class="quote-author" placeholder="Кто совет даёт..." value="${author}">
+                <button class="save-btn">Сохранить</button>
+            `;
+
+            newBlock.querySelector('.save-btn').addEventListener('click', () => {
+                saveTips();
+                alert('Совет сохранён!');
+            });
+
+            tipsContainer.appendChild(newBlock);
+        }
+
+        function saveTips() {
+            const allTips = [];
+            document.querySelectorAll('.quote-block').forEach(block => {
+                const text = block.querySelector('.quote-text').value;
+                const author = block.querySelector('.quote-author').value;
+                allTips.push({ text, author });
+            });
+            localStorage.setItem('tips', JSON.stringify(allTips));
+        }
+
+        function loadTips() {
+            const saved = JSON.parse(localStorage.getItem('tips')) || [];
+
+            if (saved.length === 0) {
+                // Стандартные советы
+                createTipBlock('Ставьте цели на день', '— UpGround');
+                createTipBlock('Минимизируйте отвлекающие факторы', '— UpGround');
+                createTipBlock('Используйте правило 2 минут', '— UpGround');
+                createTipBlock('Делайте короткие паузы', '— UpGround');
+                createTipBlock('Учитесь у лучших', '— UpGround');
+            } else {
+                saved.forEach(t => createTipBlock(t.text, t.author));
+            }
+        }
+
+        addTipBtn.addEventListener('click', () => createTipBlock());
+        loadTips();
+    </script>
+</body>
+</html>

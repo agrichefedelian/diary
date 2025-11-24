@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой путь</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="mypath.html">Мой путь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="mypath-section">
+        <div class="container">
+            <h1 class="section-title">Мой путь</h1>
+            <p class="section-subtitle">Записывайте свои мысли, цели и идеи. Сохраняйте их, чтобы видеть свой прогресс!</p>
+
+            <div class="mypath-container">
+                <textarea id="mypath-text" placeholder="Начните писать свой путь здесь..."></textarea>
+                <button id="save-btn">Сохранить</button>
+                <p id="save-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+        const saveBtn = document.getElementById('save-btn');
+        const textArea = document.getElementById('mypath-text');
+        const saveMessage = document.getElementById('save-message');
+
+        saveBtn.addEventListener('click', () => {
+            const content = textArea.value.trim();
+            if(content) {
+                localStorage.setItem('mypath', content);
+                saveMessage.textContent = 'Ваши заметки сохранены!';
+                saveMessage.style.color = '#084935';
+            } else {
+                saveMessage.textContent = 'Введите что-нибудь перед сохранением.';
+                saveMessage.style.color = 'red';
+            }
+        });
+
+        // Загружаем сохранённые данные
+        window.addEventListener('load', () => {
+            const savedContent = localStorage.getItem('mypath');
+            if(savedContent) {
+                textArea.value = savedContent;
+            }
+        });
+    </script>
+</body>
+</html>

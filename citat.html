@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цитаты</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="header_nav">
+                <ul class="header_list">
+                    <li class="header_link"><a href="index.html">Главное</a></li>
+                    <li class="header_link"><a href="about.html">О нас</a></li>
+                    <li class="header_link"><a href="join.html">Присоединиться</a></li>
+                    <li class="header_link"><a href="citat.html">Цитаты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="quotes-section">
+        <div class="container">
+            <h1 class="section-title">Вдохновляющие цитаты</h1>
+
+            <div class="quotes-container">
+
+                <div class="quote-block">
+                    <textarea class="quote-text">Не важно, как медленно ты идёшь, главное — не останавливаться.</textarea>
+                    <input type="text" class="quote-author" value="— Конфуций">
+                    <button class="save-btn">Сохранить</button>
+                </div>
+
+                <div class="quote-block">
+                    <textarea class="quote-text">Счастье — это не что-то готовое. Оно приходит от твоих собственных действий.</textarea>
+                    <input type="text" class="quote-author" value="— Далай-лама">
+                    <button class="save-btn">Сохранить</button>
+                </div>
+
+                <div class="quote-block">
+                    <textarea class="quote-text">Величайшее богатство — это довольство малым.</textarea>
+                    <input type="text" class="quote-author" value="— Эпикур">
+                    <button class="save-btn">Сохранить</button>
+                </div>
+
+                <div class="quote-block">
+                    <textarea class="quote-text">Делай сегодня то, что другие не хотят, завтра будешь жить так, как другие не могут.</textarea>
+                    <input type="text" class="quote-author" value="— Джек Лондон">
+                    <button class="save-btn">Сохранить</button>
+                </div>
+
+            </div>
+
+            <button id="add-quote" class="add-quote-btn">+</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer_sm-title">КОНТАКТЫ</p>
+            <h2 class="footer_lg-title">Мы создаём проекты о развитии и будущем.<br>
+                Если вы хотите сотрудничать с нами — будем рады общению</h2>
+            <div class="wrapper">
+                <div class="block1">
+                    <p class="footer_title">Мотивация</p>
+                    <p class="footer_title">Развитие</p>
+                    <p class="footer_title">Истории</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Карьера</p>
+                    <p class="footer_title">Статьи</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">Instagram</p>
+                    <p class="footer_title">Twitter</p>
+                </div>
+                <div class="block1">
+                    <p class="footer_title">ул. Центральная, 10</p>
+                    <p class="footer_title">г. Бишкек, Кыргызстан</p>
+                    <p class="footer_title">info@motivablog.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright">
+        <h4 class="bottom_title">© 2025 МотиваБлог</h4>
+    </div>
+
+    <script>
+      const quotesContainer = document.querySelector('.quotes-container');
+      const addBtn = document.getElementById('add-quote');
+      
+      // Функция для создания блока цитаты
+      function createQuoteBlock(text = '', author = '') {
+          const newBlock = document.createElement('div');
+          newBlock.className = 'quote-block';
+          newBlock.innerHTML = `
+              <textarea class="quote-text">${text}</textarea>
+              <input type="text" class="quote-author" value="${author}">
+              <button class="save-btn">Сохранить</button>
+          `;
+      
+          // Обработчик кнопки "Сохранить"
+          newBlock.querySelector('.save-btn').addEventListener('click', () => {
+              saveQuotes();
+              alert('Цитата сохранена!');
+          });
+      
+          quotesContainer.appendChild(newBlock);
+      }
+      
+      // Функция сохранения всех цитат в localStorage
+      function saveQuotes() {
+          const allQuotes = [];
+          document.querySelectorAll('.quote-block').forEach(block => {
+              const text = block.querySelector('.quote-text').value;
+              const author = block.querySelector('.quote-author').value;
+              allQuotes.push({ text, author });
+          });
+          localStorage.setItem('quotes', JSON.stringify(allQuotes));
+      }
+      
+      // Функция загрузки цитат из localStorage
+      function loadQuotes() {
+          const saved = JSON.parse(localStorage.getItem('quotes')) || [];
+      
+          // Если localStorage пустой, создаём стандартные цитаты
+          if (saved.length === 0) {
+              createQuoteBlock('Не важно, как медленно ты идёшь, главное — не останавливаться.', '— Конфуций');
+              createQuoteBlock('Счастье — это не что-то готовое. Оно приходит от твоих собственных действий.', '— Далай-лама');
+              createQuoteBlock('Величайшее богатство — это довольство малым.', '— Эпикур');
+              createQuoteBlock('Делай сегодня то, что другие не хотят, завтра будешь жить так, как другие не могут.', '— Джек Лондон');
+          } else {
+              saved.forEach(q => createQuoteBlock(q.text, q.author));
+          }
+      }
+      
+      // Кнопка "+" добавления нового блока
+      addBtn.addEventListener('click', () => createQuoteBlock());
+      
+      // Загружаем при старте
+      loadQuotes();
+      </script>
+</body>
+</html>
